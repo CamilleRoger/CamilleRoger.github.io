@@ -47,7 +47,7 @@ body {
     margin: 0 auto;
     background: var(--bg-main);
     border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
     overflow: hidden;
     display: flex;
     flex-direction: row;
@@ -66,8 +66,7 @@ body {
     font-size: 16px;
     border-radius: 8px;
     cursor: pointer;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    transition: background 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,.1);
     z-index: 1000;
 }
 
@@ -89,11 +88,11 @@ body {
     color: var(--primary-color);
     text-transform: capitalize;
     letter-spacing: 1.1px;
-    margin-bottom: 0.8rem;
+    margin-bottom: .8rem;
     margin-top: 1.2rem;
     border-bottom: 2px solid;
     border-image: linear-gradient(to right, #0097b2 , #7ed957 ) 1;
-    padding-bottom: 0.2rem;
+    padding-bottom: .2rem;
     display: inline-block;
 }
 
@@ -105,33 +104,43 @@ body {
 #education p,
 #formations p,
 #interests p {
-    margin-bottom: 0.5rem;
+    margin-bottom: .5rem;
     font-size: 1rem;
 }
 
 #contact-info strong {
     display: block;
-    color: var(--primary-color);
+    color: var(--secondary-color);
 }
 
 .year {
+    font-size: .9rem;
     font-weight: bold;
     color: var(--secondary-color);
 }
 
+a {
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.place-info {
+  color: var(--text-light)
+}
+
 ul {
     list-style-position: inside;
-    padding-left: 0.9rem;
+    padding-left: .9rem;
     list-style: none; /* Désactive les puces par défaut du navigateur */
     padding-left: 0;  /* Retire le décalage par défaut */
 }
 
 li {
-    margin-bottom: 0.2rem;
+    margin-bottom: .2rem;
     font-size: 1rem;
     padding-left: .8rem;
-    margin-bottom: 0.5rem;
-    font-size: 0.95rem;
+    margin-bottom: .5rem;
+    font-size: .95rem;
 }
 
 hr {
@@ -164,7 +173,7 @@ li::before {
     font-size: 2.2rem;
     color: var(--primary-color);
     line-height: 1.1;
-    margin-bottom: 0.5rem;
+    margin-bottom: .5rem;
 }
 
 .header .subtitle {
@@ -182,7 +191,7 @@ li::before {
 }
 
 .job {
-    margin-bottom: 2rem;
+    margin-bottom: 1.7rem;
 }
 
 .job-title {
@@ -194,8 +203,8 @@ li::before {
 .job-company {
     font-size: 1rem;
     color: var(--secondary-color);
-    font-style: italic;
-    margin-bottom: 1rem;
+    margin-top: .5rem;
+    margin-bottom: .7rem;
 }
 
 #main-content li::before {
