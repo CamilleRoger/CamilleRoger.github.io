@@ -1,0 +1,227 @@
+/* =========================
+   IMPORT POLICE NOW
+========================= */
+
+@font-face {
+    font-family: 'Now';
+    src: url('assets/fonts/Now-Regular.woff2') format('woff2'),
+         url('assets/fonts/Now-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+    --primary-color: #087e45;
+    --secondary-color: #27ac6c;
+    --text-main: #2d3748;
+    --text-light: #718096;
+    --bg-sidebar: #f7fafc;
+    --bg-main: #ffffff;
+}
+
+/* =========================
+   RESET GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Now', sans-serif;
+}
+
+body {
+    background-color: #e2e8f0;
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--bg-main);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+}
+
+/* Bouton téléchargement */
+
+.download-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background 0.3s;
+    z-index: 1000;
+}
+
+.download-btn:hover {
+    background-color: var(--primary-color);
+}
+
+/* Sidebar */
+
+#sidebar {
+    width: 35%;
+    background-color: var(--bg-sidebar);
+    padding: 3rem 2rem;
+    border-right: 1px solid #e2e8f0;
+}
+
+#sidebar h2 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    text-transform: capitalize;
+    letter-spacing: 1.1px;
+    margin-bottom: 0.8rem;
+    margin-top: 1.2rem;
+    border-bottom: 2px solid;
+    border-image: linear-gradient(to right, #0097b2 , #7ed957 ) 1;
+    padding-bottom: 0.2rem;
+    display: inline-block;
+}
+
+#sidebar h2:first-child {
+    margin-top: 0;
+}
+
+#contact-info p,
+#education p,
+#formations p,
+#interests p {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+#contact-info strong {
+    display: block;
+    color: var(--primary-color);
+}
+
+.year {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+ul {
+    list-style-position: inside;
+    padding-left: 0.9rem;
+    list-style: none; /* Désactive les puces par défaut du navigateur */
+    padding-left: 0;  /* Retire le décalage par défaut */
+}
+
+li {
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+    padding-left: .8rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+hr {
+  height: 3px;
+  background: linear-gradient(to right, #0097b2 , #7ed957);
+  margin: 0 0;
+}
+
+li::before {
+    position: relative;
+    left: -.5rem; /* Déplace la
+    /* Optionnel : tu peux colorer la puce pour que ce soit plus design ! */
+    font-weight: bold;
+}
+
+
+#sidebar li::before {
+    content: "•"; /* Le caractère utilisé pour la puce */
+    color: var(--secondary-color); 
+}
+
+/* Main */
+
+#main-content {
+    width: 65%;
+    padding: 2rem 2rem;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.header .subtitle {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-top: 1.5rem;
+    margin-bottom: .8rem;
+}
+
+.job {
+    margin-bottom: 2rem;
+}
+
+.job-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.job-company {
+    font-size: 1rem;
+    color: var(--secondary-color);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+#main-content li::before {
+    content: "￭";
+}
+
+
+/* Print */
+
+@media print {
+    body {
+        background-color: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        max-width: 100%;
+        border-radius: 0;
+    }
+
+    .download-btn {
+        display: none;
+    }
+
+    .page-break {
+        page-break-before: always;
+    }
+}
