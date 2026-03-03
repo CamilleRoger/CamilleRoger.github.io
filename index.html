@@ -1,126 +1,329 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Professional Resume</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV et Lettre de Motivation - Camille ROGER</title>
     <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --text-main: #2d3748;
+            --text-light: #718096;
+            --bg-sidebar: #f7fafc;
+            --bg-main: #ffffff;
+        }
 
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
 
-.container {
-  width: 70%;
-  max-width: 1200px;
-  margin: auto;
-}
+        body {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem;
+        }
 
-.header {
-  background-color: #f4f4f9;
-  padding: 2em;
-  text-align: center;
-}
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--bg-main);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+        }
 
-.name {
-  font-size: 36px;
-  color: #333;
-}
+        /* Bouton de téléchargement */
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.3s;
+            z-index: 1000;
+        }
 
-.contact-info {
-  display: flex;
-  justify-content: space-between;
-}
+        .download-btn:hover {
+            background-color: var(--primary-color);
+        }
 
-.section-title {
-  background-color: #4CAF50;
-  color: white;
-  padding: 1em;
-}
+        /* Sidebar */
+        .sidebar {
+            width: 35%;
+            background-color: var(--bg-sidebar);
+            padding: 3rem 2rem;
+            border-right: 1px solid #e2e8f0;
+        }
 
-.content-section {
-  margin-bottom: 2em;
-}
+        .sidebar h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .sidebar h2:first-child {
+            margin-top: 0;
+        }
+
+        .contact-info p, .education p, .formations p, .interests p {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-info strong {
+            display: block;
+            color: var(--primary-color);
+        }
+
+        .year {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        ul {
+            list-style-position: inside;
+            padding-left: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            width: 65%;
+            padding: 3rem 4rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: 300;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            margin-top: 3rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .job {
+            margin-bottom: 2rem;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .job-company {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .job ul {
+            list-style-type: square;
+            padding-left: 1.5rem;
+        }
+
+        /* Lettre de motivation */
+        .cover-letter p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        
+        .cover-letter .objet {
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .citation {
+            font-size: 0.7em;
+            color: #a0aec0;
+            margin-left: 4px;
+        }
+
+        /* Impression / PDF settings */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+                border-radius: 0;
+            }
+            .download-btn {
+                display: none;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-  
-  <div class="header">
-    <h1 class="name">Your Full Name Here</h1>
-    <p><a href="#">Email Address</a></p>
-    <!-- Add links to LinkedIn, GitHub, or other profiles -->
-  </div>
+    <button class="download-btn" onclick="window.print()">Télécharger en PDF</button>
 
+    <div class="container">
+        <div class="sidebar">
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <p><strong>Téléphone</strong> [Tél.] <span class="citation"></span></p>
+                <p><strong>Email</strong> [Email] <span class="citation"></span></p>
+                <p><strong>Adresse</strong> [Adresse] <span class="citation"></span></p>
+            </div>
 
-  <section>
-    <h2 class="section-title">Professional Summary</h2>
-    <div class="content-section">
-      Briefly describe your career objectives and key strengths here.
+            <h2>Diplômes & Concours</h2>
+            <div class="education">
+                <p><span class="year">2021</span> <span class="citation"></span><br>Concours d'Ingénieur d'Étude <span class="citation"></span></p>
+                <p><span class="year">2016-2019</span> <span class="citation"></span><br>Master Statistique et informatique décisionnelle <span class="citation"></span><br>Université Toulouse - Paul Sabatier <span class="citation"></span></p>
+                <p><span class="year">2014-2016</span> <span class="citation"></span><br>DUT Informatique <span class="citation"></span><br>IUT Rangueil <span class="citation"></span></p>
+            </div>
+
+            <h2>Formations</h2>
+            <div class="formations">
+                <ul>
+                    <li>Git <span class="citation"></span></li>
+                    <li>Docker <span class="citation"></span></li>
+                    <li>Gestion de projets <span class="citation"></span></li>
+                    <li>Administration Linux <span class="citation"></span></li>
+                    <li>Angular <span class="citation"></span></li>
+                    <li>Ergonomie des applis web <span class="citation"></span></li>
+                    <li>Nuxeo <span class="citation"></span></li>
+                </ul>
+            </div>
+
+            <h2>Intérêts</h2>
+            <div class="interests">
+                <ul>
+                    <li>Collectionneur de vinyles, passionné de French House <span class="citation"></span></li>
+                    <li>Intéressé par la finance personnelle <span class="citation"></span></li>
+                    <li>Amateur de cuisine maison et de café de spécialité <span class="citation"></span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>Camille ROGER <span class="citation"></span></h1>
+                <div class="subtitle">Responsable technique d'applications <span class="citation"></span></div>
+            </div>
+
+            <h2 class="section-title">Expériences Professionnelles</h2>
+            
+            <div class="job">
+                <div class="job-title">Responsable technique GED et SID <span class="citation"></span></div>
+                <div class="job-company">Université Toulouse - Jean Jaurès | Depuis 2021 <span class="citation"></span></div>
+                <ul>
+                    <li>Pilotage de projets <span class="citation"></span></li>
+                    <li>Coordination des équipes techniques et métiers (DSI, AMOA, éditeurs, prestataires) <span class="citation"></span></li>
+                    <li>Planification des mises en production <span class="citation"></span></li>
+                    <li>Suivi et résolution des anomalies <span class="citation"></span></li>
+                    <li>Business Intelligence : Administration des outils BI (Power BI, SQL Server, SSAS, SSIS) <span class="citation"></span></li>
+                    <li>Création de SID (Cubes Power BI) <span class="citation"></span></li>
+                    <li>Administration infocentre et ETL maison (MySQL) <span class="citation"></span></li>
+                    <li>Gestion Électronique de Documents : Mise en œuvre, intégration et administration de la plateforme Nuxeo <span class="citation"></span></li>
+                    <li>Installation, paramétrage, automatisation, accompagnement des utilisateurs <span class="citation"></span></li>
+                    <li>Automatisation: conception et développement de scripts PHP, Bash, Powershell sur mesure <span class="citation"></span></li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-title">Développeur et intégrateur d'applications <span class="citation"></span></div>
+                <div class="job-company">Université Toulouse Capitole | 2019-2021 <span class="citation"></span></div>
+                <ul>
+                    <li>Administration de l'entrepôt de données et Gestion de Power BI et Business Objects <span class="citation"></span></li>
+                    <li>Installation, maintenance, habilitations, support <span class="citation"></span></li>
+                    <li>Suivi, déploiement, coordination inter-universitaire <span class="citation"></span></li>
+                    <li>Automatisation: scripts Python et PowerShell <span class="citation"></span></li>
+                    <li>Habilitations Power BI, Processus Nuxeo, Traitements SIFAC <span class="citation"></span></li>
+                    <li>Adjoint du responsable du pôle financier : Assistance sur SIFAC et Extraction de données <span class="citation"></span></li>
+                </ul>
+            </div>
+        </div>
     </div>
-  </section>
 
-  
-  <section>
-    <h2 class="section-title">Education</h2>
-    <ul>
-      <!-- Example of an education item -->
-      <li>
-        University Name, Location (Graduation Year)
-        <br/>
-        Degree Earned and Relevant Coursework
-      </li>
-    </ul>
-  </section>
+    <div class="page-break"></div>
 
-  
-  <section>
-    <h2 class="section-title">Work Experience</h2>
-    <div class="content-section">
-      <!-- Example of a work experience item -->
-      Company Name, Location (Start Date - End Date)
-      <br/>
-      Role Title and Responsibilities
-    </div>
-  </section>
+    <div class="container" style="margin-top: 2rem; padding: 4rem; display: block;">
+        <div class="cover-letter">
+            <p><strong>Camille ROGER</strong> <span class="citation"></span><br>
+            Responsable technique d'applications <span class="citation"></span><br>
+            [Tél. perso] <span class="citation"></span><br>
+            [Email] <span class="citation"></span><br>
+            [Adresse] <span class="citation"></span></p>
+            
+            <br>
+            <p class="objet">Objet: Candidature au poste d'ingénieur(e) en ingénierie logicielle <span class="citation"></span></p>
 
+            <p>Madame, Monsieur, <span class="citation"></span></p>
 
-  <section>
-    <h2 class="section-title">Skills</h2>
-    <ul>
-      <!-- List your relevant skills here -->
-      <li>Skill Name: Description or Level of Proficiency</li>
-    </ul>
-  </section>
+            <p>Vous recherchez quelqu’un de consciencieux, avec un esprit analytique et une aisance
+relationnelle pour mener à bien la modernisation de vos applications du domaine
+Scolarité ? J’ai l’honneur de vous soumettre ma candidature à ce poste que vous ouvrez.</p>
 
-  
-  <section>
-    <h2 class="section-title">Projects</h2>
-    <div class="content-section">
-      <!-- Describe notable projects you've worked on -->
-      Project Title and Brief Overview
-    </div>
-  </section>
+<p>Responsable technique de la GED ainsi que du SID à l'Université Toulouse Jean Jaurès,
+j’ai acquis une bonne expérience dans la conduite de projets, du recueil des besoins
+fonctionnels au support des utilisateurs en passant par la mise en production, le
+pilotage et le suivi des anomalies. Je suis habitué au travail en équipe et à la
+coordination entre équipes techniques, métiers, éditeurs et prestataires.</p>
 
+<p>Mes missions m'amènent également à développer des scripts pour automatiser des
+processus d’exploitation et à interfacer des outils du système d’information, notamment
+la génération du fichier OPI entre MoveOn et Apogée, la récupération et mise à jour
+des jours de télétravail d’Ohris ainsi que diverses synchronisations de données. J’ai
+d’ailleurs récemment suivi plusieurs formations orientées programmation et
+développement fullstack (Docker, Git, Angular, etc.) afin de mener au mieux ces tâches
+et proposer des solutions modernes, fiables et efficaces.</p>
 
-  <section>
-    <h2 class="section-title">Certifications & Awards</h2>
-    <ul>
-      <!-- List any relevant certifications or awards -->
-      <li>Certification Name (Year)</li>
-    </ul>
-  </section>
+<p>Ayant déjà travaillé plus de deux ans au sein du service Ingénierie de la DSI de
+l’Université Toulouse Capitole en tant que contractuel, je connais bien son
+fonctionnement et ses enjeux, et j'en garde un excellent souvenir. Désormais titulaire, je
+serais heureux et particulièrement motivé de pouvoir réintégrer cette équipe pour
+participer aux différents projets de modernisation qui s’inscrivent dans ma perspective
+d’évolution professionnelle.</p>
 
-  
-  <footer style="text-align: center; padding-top: 1em;">
-    &copy; Your Full Name Here, Year. All rights reserved.
-  </footer>
-</div>
+<p>Je suis convaincu que mon expérience dans le contexte universitaire, mon autonomie
+technique et mon goût pour le travail collaboratif seront utiles sur ce poste. Je serai ravi
+d’échanger à ce propos lors d’un entretien pour en apprendre davantage sur vos
+besoins et d’identifier comment je pourrais y répondre.</p>
 
-
-<script src="./scripts.js"></script>
-
-</body>
-</html>
+<p>Dans l’espoir d’une telle opportunité, je reste à votre disposition et vous prie d'agréer,
+Madame, Monsieur, l'expression de mes salutations distinguées.</p>
